@@ -1,5 +1,5 @@
 ---
-title: My first bug report
+title: My first bug report that actually mattered
 description: I recently found my first serious bug in an open source project.
 pubDate: 2026-08-18
 ---
