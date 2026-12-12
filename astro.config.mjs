@@ -8,4 +8,6 @@ export default defineConfig({
   site: "https://www.deanqx.com",
   integrations: [mdx(), sitemap()],
   fonts: [],
+  trailingSlash: 'always',
+  build: { format: 'directory' },
 });
