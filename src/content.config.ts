@@ -11,8 +11,8 @@ const blog = defineCollection({
         entry
           // Strips leading "YYYY-MM-DD_" from the filename
           .replace(/^\d{4}-\d{2}-\d{2}_/, "")
-          .replace(/index\.(md|mdx)$/, "")
           .replace(/\.(md|mdx)$/, "")
+          .replace(/\/index$/, "")
       );
     },
   }),
