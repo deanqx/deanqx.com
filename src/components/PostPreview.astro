@@ -9,7 +9,7 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<a class="post-preview" href={`/blog/${post.id}/`}>
+<a class="post-preview" href={`/blog/${post.id}`}>
   <article>
     <h2 class="title">{post.data.title}</h2>
     <p class="date">
