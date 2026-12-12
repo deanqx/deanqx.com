@@ -20,36 +20,38 @@ const imagePath = image?.src ?? "/favicon-256x256.png";
 const ogImageUrl = new URL(imagePath, Astro.site);
 ---
 
-<!-- Global Metadata -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/favicon-256x256.png" sizes="256x256" type="image/png" />
-<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
-<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
-<link rel="apple-touch-icon" href="/favicon-180x180.png" sizes="180x180" />
-<meta name="generator" content={Astro.generator} />
-
-<!-- Main URL -->
-<link rel="canonical" href={canonicalURL} />
-
-<!-- Primary Meta Tags -->
-<title>{title}</title>
-<meta name="description" content={description} />
-
-<!-- Open Graph / Facebook / Discord / iMessage -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content={canonicalURL} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={ogImageUrl} />
-
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={canonicalURL} />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImageUrl} />
+<head>
+  <!-- Global Metadata -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-256x256.png" sizes="256x256" type="image/png" />
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon-180x180.png" sizes="180x180" />
+  <meta name="generator" content={Astro.generator} />
+  
+  <!-- Main URL -->
+  <link rel="canonical" href={canonicalURL} />
+  
+  <!-- Primary Meta Tags -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  
+  <!-- Open Graph / Facebook / Discord / iMessage -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageUrl} />
+  
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content={canonicalURL} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+</head>
 
 <script is:inline>
   function toggleTheme(e) {
