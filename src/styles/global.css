@@ -59,7 +59,7 @@ body {
   background-size: 100% 600px;
   overflow-wrap: break-word;
   color: var(--text);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   justify-content: center;
 }
@@ -83,7 +83,7 @@ h6 {
   font-family: var(--font-sans);
   margin: 0 0 1rem;
   color: var(--text);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 h1 {

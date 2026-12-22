@@ -45,7 +45,7 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt } =
 </html>
 <style>
   main {
-    width: calc(100% - 2em);
+    width: 100%;
     max-width: 100%;
     margin: 0;
   }
@@ -53,7 +53,7 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt } =
   header {
     margin-bottom: 1em;
     padding: 1em 0;
-    line-height: 1;
+    line-height: 1.2;
     border-bottom: 1px solid var(--border-color);
   }
 
@@ -63,6 +63,7 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt } =
 
   .description {
     color: var(--text-muted);
+    font-size: 1.25em;
   }
 
   .date {
@@ -86,9 +87,8 @@ const { title, description, pubDate, updatedDate, heroImage, heroAlt } =
 
   article {
     width: 720px;
-    max-width: calc(100% - 2em);
+    max-width: 100%;
     margin: auto;
-    padding: 1em;
     color: var(--text);
   }
 </style>
