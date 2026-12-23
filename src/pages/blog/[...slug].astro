@@ -40,7 +40,7 @@ const { Content, remarkPluginFrontmatter } = await render(post);
               &nbsp;(Updated on <FormattedDate date={post.data.updatedDate} />)
             </span>
             )
-            } &#x2022; {remarkPluginFrontmatter.minutesRead}
+            } <span style="white-space: nowrap;">&#x2022; {remarkPluginFrontmatter.minutesRead}</span>
           </p>
           <p></p>
         </header>
