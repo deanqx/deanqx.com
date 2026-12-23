@@ -12,18 +12,21 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.1",
-    "prettier": "^3.10.2",
+    "astro": "^7.5.3",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "reading-time": "^1.5.0",
+    "satteri": "^0.12.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "stylelint": "^18.2.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-html": "^2.0.0",
     "stylelint-config-standard": "^41.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }

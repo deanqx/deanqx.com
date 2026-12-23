@@ -1,6 +1,10 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
-import BlogPost from "../../layouts/BlogPost.astro";
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseHead from "../../components/BaseHead.astro";
+import Footer from "../../components/Footer.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import Header from "../../components/Header.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -9,12 +13,90 @@ export async function getStaticPaths() {
     props: post,
   }));
 }
-type Props = CollectionEntry<"blog">;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
 ---
 
-<BlogPost {...post.data}>
-  <Content />
-</BlogPost>
+<html lang="en">
+  <BaseHead title={post.data.title} description={post.data.description} image={post.data.heroImage} />
+  <body>
+    <Header />
+    <main>
+      <article>
+        <header>
+          <div class="hero-image">
+            {post.data.heroImage && <Image src={post.data.heroImage} alt={post.data.heroAlt} />}
+          </div>
+          <h1>{post.data.title}</h1>
+          <p class="description">
+            {post.data.description}
+          </p>
+          <p class="subtitle">
+            <FormattedDate date={post.data.pubDate} />
+            {
+              post.data.updatedDate && (
+            <span class="updated-on">
+              &nbsp;(Updated on <FormattedDate date={post.data.updatedDate} />)
+            </span>
+            )
+            } &#x2022; {remarkPluginFrontmatter.minutesRead}
+          </p>
+          <p></p>
+        </header>
+        <Content />
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  header {
+    margin-bottom: 1em;
+    padding: 1em 0;
+    line-height: 1.2;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  h1 {
+    margin: 0 0 0.3em;
+  }
+
+  .description {
+    color: var(--text-muted);
+    font-size: 1.25em;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    margin-bottom: 0.5em;
+    display: block;
+    gap: 0.5rem;
+  }
+
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 1em;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  article {
+    width: 720px;
+    max-width: 100%;
+    margin: auto;
+    color: var(--text);
+  }
+</style>
